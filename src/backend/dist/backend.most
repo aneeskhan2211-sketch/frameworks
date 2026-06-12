@@ -1,0 +1,63 @@
+// Version: 3.0.0
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type OldPreferences__299868953 =
+  {
+    beginnerMode : Bool;
+    highContrast : Bool;
+    renderMode : Text;
+    shellMode : Bool
+  };
+type OldProject__561176146 =
+  {elementCount : Nat; lastModified : Int; name : Text; state : Text};
+type Preferences__899524316 =
+  {
+    beginnerMode : Bool;
+    highContrast : Bool;
+    renderMode : Text;
+    shellMode : Bool
+  };
+type Project__90470498 =
+  {elementCount : Nat; lastModified : Int; name : Text; state : Text};
+type SubscriptionTier__810272531 = {#business; #free; #pro};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserSubscription__826981112 =
+  {
+    principal : UserId__158757552;
+    tier : SubscriptionTier__810272531;
+    updatedAt : Timestamp__301639476
+  };
+actor ({
+  in userPreferences : Map__222667396<Principal, OldPreferences__299868953>;
+  in userProjects :
+    Map__222667396<Principal, Map__222667396<Text, OldProject__561176146>>
+}, {
+  stable userPreferences :
+    {
+      var root : Node__1000929467<Principal, Preferences__899524316>;
+      var size : Nat__1040412405
+    };
+  stable userProjects :
+    {
+      var root :
+        Node__1000929467<Principal, Map__222667396<Text, Project__90470498>>;
+      var size : Nat__1040412405
+    };
+  stable userSubscriptions :
+    {
+      var root : Node__1000929467<Principal, UserSubscription__826981112>;
+      var size : Nat__1040412405
+    }
+});

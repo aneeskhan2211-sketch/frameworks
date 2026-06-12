@@ -1,0 +1,25 @@
+{
+  "overview": "FrameWorks is a mobile-friendly 3D BIM/CAD app for architects and builders — plan, measure, and estimate construction projects with full pricing in Indian Rupees.",
+  "features": [
+    "Mobile-optimized layout with bottom navigation",
+    "3D building design and CAD tools",
+    "Automatic measurements and quantity takeoff (length, width, height, area, volume, perimeter)",
+    "Cost estimation in Indian Rupees",
+    "Free for 3 projects then paid subscription (Pro ₹499/month, Business ₹1499/month)",
+    "Paywall upgrade modal with INR pricing tiers",
+    "Cloud save and project management",
+    "Properties, simulation, clash detection, and documentation panels"
+  ],
+  "category": "productivity",
+  "tags": [
+    "bim",
+    "cad",
+    "architecture",
+    "construction",
+    "3d-design",
+    "measurements",
+    "cost-estimation",
+    "mobile-friendly"
+  ],
+  "last_updated": "2026-06-12T17:17:38.560Z"
+}

@@ -1,0 +1,57 @@
+type UserSubscription = 
+ record {
+   "principal": UserId;
+   tier: SubscriptionTier;
+   updatedAt: Timestamp;
+ };
+type UserId = principal;
+type Timestamp = int;
+type SubscriptionTier = 
+ variant {
+   business;
+   free;
+   pro;
+ };
+type ProjectMetadata = 
+ record {
+   elementCount: nat;
+   lastModified: int;
+   name: text;
+ };
+type Project = 
+ record {
+   elementCount: nat;
+   lastModified: int;
+   name: text;
+   state: text;
+ };
+type Preferences = 
+ record {
+   beginnerMode: bool;
+   highContrast: bool;
+   renderMode: text;
+   shellMode: bool;
+ };
+service : {
+  __userPreferences: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          Preferences;
+        }) query;
+  __userProjects: () -> (reserved) query;
+  __userSubscriptions: (ko: opt principal, count: opt nat) ->
+   (vec record {
+          principal;
+          UserSubscription;
+        }) query;
+  canCreateProject: () -> (bool) query;
+  deleteProject: (name: text) -> ();
+  getProjectCount: () -> (nat) query;
+  getSubscriptionTier: () -> (text) query;
+  listProjects: () -> (vec ProjectMetadata) query;
+  loadPreferences: () -> (Preferences) query;
+  loadProject: (name: text) -> (Project) query;
+  savePreferences: (prefs: Preferences) -> ();
+  saveProject: (name: text, state: text, elementCount: nat) -> ();
+  setSubscriptionTier: (tier: text) -> ();
+}
